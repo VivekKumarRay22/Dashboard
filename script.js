@@ -28,7 +28,13 @@ let taskDetailsInput = document.querySelector(".addTask form textarea")
 let taskCheckbox = document.querySelector(".addTask form #check")
 
 
-let currentTask = []
+var currentTask = []
+
+if (localStorage.getItem('currentTask')) {
+   currentTask = JSON.parse(localStorage.getItem('currentTask'))
+}else {
+    console.log("storage is empty")
+}
 
 
 function renderTask() {
@@ -62,6 +68,7 @@ form.addEventListener('submit', function (e) {
             imp: taskCheckbox.checked
         })
 
+    localStorage.setItem('currentTask', JSON.stringify(currentTask))
     taskInput.value = ''
     taskDetailsInput.value = ''
     taskCheckbox.checked = false;
@@ -71,5 +78,5 @@ form.addEventListener('submit', function (e) {
 
 })
 
-localStorage.clear()
+
 
